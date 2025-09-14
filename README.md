@@ -1,92 +1,119 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Admission App
 
-# Getting Started
+A React Native application for university admissions with authentication and navigation features.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Authentication Flow**
+  - Login screen with email/password validation
+  - Registration screen with form validation
+  - OTP verification screen with timer and resend functionality
+  
+- **Main App**
+  - Bottom tab navigation (Home, Institutions, Profile)
+  - Home screen with quick actions and features overview
+  - Institutions screen with university listings and search
+  - Profile screen with user settings and logout
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Getting Started
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Prerequisites
 
-```sh
-# Using npm
-npm start
+Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions.
 
-# OR using Yarn
-yarn start
+### Installation
+
+1. Navigate to the project directory:
+   ```bash
+   cd AdmissionApp
+   ```
+
+2. Install dependencies (if not already installed):
+   ```bash
+   npm install
+   ```
+
+3. For iOS, install CocoaPods dependencies:
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+### Running the App
+
+1. Start the Metro bundler:
+   ```bash
+   npm start
+   ```
+
+2. Run the app:
+
+   **For Android:**
+   ```bash
+   npm run android
+   ```
+
+   **For iOS:**
+   ```bash
+   npm run ios
+   ```
+
+## Project Structure
+
+```
+src/
+├── screens/
+│   ├── LoginScreen.js      # Login with email/password
+│   ├── RegisterScreen.js   # User registration
+│   ├── OTPScreen.js        # OTP verification
+│   ├── HomeScreen.js       # Main dashboard
+│   ├── InstitutionsScreen.js # University listings
+│   └── ProfileScreen.js    # User profile and settings
+App.js                      # Main app with navigation setup
 ```
 
-## Step 2: Build and run your app
+## Navigation Flow
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+1. **Authentication Stack**: Login → Register → OTP Verification
+2. **Main App**: Home ↔ Institutions ↔ Profile (Bottom Tabs)
+3. **Authentication**: After successful OTP verification, user is logged into the main app
 
-### Android
+## Technologies Used
 
-```sh
-# Using npm
-npm run android
+- React Native 0.81.4
+- React Navigation 7.x
+- JavaScript (no TypeScript)
+- React Native Safe Area Context
+- React Native Gesture Handler
+- React Native Screens
 
-# OR using Yarn
-yarn android
-```
+## Features Overview
 
-### iOS
+### Authentication
+- Email validation
+- Password confirmation
+- OTP verification with countdown timer
+- Form validation and error handling
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+### Main App
+- Modern UI with card-based design
+- Search and filter functionality
+- User profile management
+- Notification settings
+- Logout functionality
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## Development Notes
 
-```sh
-bundle install
-```
+- All files are JavaScript (.js) - no TypeScript
+- Uses React Navigation for screen navigation
+- Implements authentication context for state management
+- Responsive design with proper keyboard handling
+- Modern UI with shadows and rounded corners
 
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
+## Troubleshooting
 
 If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
 
-# Learn More
+## Learn More
 
 To learn more about React Native, take a look at the following resources:
 
